@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trần Phúc Thoại – Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --border: #1e1e2e;
+      --accent: #7cffd4;
+      --accent2: #a78bfa;
+      --text: #e8e8f0;
+      --muted: #6b6b8a;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 999; opacity: .6;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 60px;
+      background: rgba(10,10,15,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background .3s;
+    }
+
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .05em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+
+    .nav-links li { list-style: none; }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width .25s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+
+    /* hamburger */
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .nav-toggle span { width: 22px; height: 1px; background: var(--muted); transition: .3s; }
+
+    @media(max-width:580px){
+      .nav-links { display: none; flex-direction: column; gap: 0; position: absolute; top: 60px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .nav-links li a { display: block; padding: 16px 6vw; border-top: 1px solid var(--border); }
+      .nav-toggle { display: flex; }
+    }
+
+    /* ── HEADER / HERO ── */
+    header {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 100px 6vw 60px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-family: var(--mono);
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      opacity: 0; animation: fadeUp .7s .35s forwards;
+    }
+
+    h1 span {
+      display: block;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 480px;
+      opacity: 0; animation: fadeUp .7s .5s forwards;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 10px 22px;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: .8rem;
+      color: var(--accent);
+      letter-spacing: .1em;
+      opacity: 0; animation: fadeUp .7s .65s forwards;
+    }
+
+    /* ── GLOW ── */
+    .glow {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,255,212,.07) 0%, transparent 70%);
+      top: 10%; right: -100px;
+      pointer-events: none;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 90px 6vw;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 60px;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 40px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1; max-width: 80px;
+      height: 1px; background: var(--border);
+    }
+
+    h2 {
+      font-family: var(--mono);
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 700;
+      margin-bottom: 28px;
+      letter-spacing: -.02em;
+    }
+
+    p { color: #b0b0c8; max-width: 600px; }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 16px;
+    }
+    @media(max-width:680px){ .about-grid { grid-template-columns:1fr; } }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 28px;
+    }
+    .about-card h3 {
+      font-family: var(--mono);
+      font-size: .85rem;
+      color: var(--accent);
+      letter-spacing: .1em;
+      margin-bottom: 12px;
+    }
+
+    /* ── SKILLS ── */
+    .skills-list {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      margin-top: 16px;
+    }
+
+    .skill-chip {
+      font-family: var(--mono);
+      font-size: .85rem;
+      padding: 12px 24px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--surface);
+      position: relative;
+      overflow: hidden;
+      transition: border-color .25s, color .25s;
+      cursor: default;
+    }
+    .skill-chip::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      height: 2px; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width .35s ease;
+    }
+    .skill-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .skill-chip:hover::before { width: 100%; }
+
+    /* ── PROJECT ── */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 36px;
+      margin-top: 16px;
+      max-width: 680px;
+      position: relative;
+      transition: border-color .3s;
+    }
+    .project-card:hover { border-color: var(--accent2); }
+
+    .project-card .proj-tag {
+      font-family: var(--mono);
+      font-size: .7rem;
+      letter-spacing: .12em;
+      color: var(--accent2);
+      margin-bottom: 14px;
+    }
+    .project-card h3 {
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+    .project-card p { font-size: .95rem; }
+
+    .proj-stack {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .proj-stack span {
+      font-family: var(--mono);
+      font-size: .72rem;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    .contact-wrap {
+      display: flex; flex-direction: column; gap: 20px;
+      margin-top: 20px;
+    }
+
+    .contact-row {
+      display: flex; align-items: center; gap: 18px;
+      font-family: var(--mono);
+      font-size: .95rem;
+    }
+    .contact-row .label {
+      font-size: .7rem;
+      letter-spacing: .15em;
+      color: var(--muted);
+      min-width: 80px;
+    }
+    .contact-row a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .contact-row a:hover { opacity: .7; }
+    .contact-row .empty { color: var(--border); font-style: italic; font-size: .8rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 36px 6vw;
+      font-family: var(--mono);
+      font-size: .72rem;
+      color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(24px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">TPT</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Giới thiệu</a></li>
+      <li><a href="#skills">Kỹ năng</a></li>
+      <li><a href="#projects">Dự án</a></li>
+      <li><a href="#contact">Liên hệ</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <header>
+    <div class="glow"></div>
+    <h1>
+      Trần Phúc<br/>
+      <span>Thoại.</span>
+    </h1>
+    <p class="hero-sub">Đam mê công nghệ, học hỏi không ngừng và từng bước xây dựng những sản phẩm số có ý nghĩa.</p>
+    <a href="#contact" class="hero-badge">Liên hệ với tôi →</a>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="reveal">
+    <p class="section-label">01 — Giới thiệu</p>
+    <h2>Về tôi</h2>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>// bản thân</h3>
+        <p>Tôi là sinh viên ngành Công nghệ Thông tin với niềm đam mê xây dựng giao diện web và làm việc với dữ liệu. Tôi luôn tìm tòi, học hỏi những công nghệ mới để nâng cao kỹ năng của mình.</p>
+      </div>
+      <div class="about-card">
+        <h3>// mục tiêu</h3>
+        <p>Trở thành một lập trình viên toàn diện, có khả năng giải quyết các bài toán thực tế bằng công nghệ — từ thiết kế giao diện đến xử lý cơ sở dữ liệu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <p class="section-label">02 — Kỹ năng</p>
+    <h2>Công nghệ</h2>
+    <p>Các ngôn ngữ và công cụ tôi đang sử dụng và phát triển.</p>
+    <div class="skills-list">
+      <div class="skill-chip">HTML5</div>
+      <div class="skill-chip">CSS3</div>
+      <div class="skill-chip">SQL</div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <p class="section-label">03 — Dự án</p>
+    <h2>Dự án</h2>
+    <div class="project-card">
+      <p class="proj-tag">// project_01</p>
+      <h3>Website Quản Lý Sinh Viên</h3>
+      <p>Ứng dụng web đơn giản cho phép quản lý thông tin sinh viên, bao gồm chức năng thêm, sửa, xóa và tìm kiếm dữ liệu. Dữ liệu được lưu trữ và truy vấn thông qua cơ sở dữ liệu SQL, giao diện được xây dựng bằng HTML và CSS thuần.</p>
+      <div class="proj-stack">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>SQL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <p class="section-label">04 — Liên hệ</p>
+    <h2>Kết nối</h2>
+    <p>Bạn có thể liên hệ với tôi qua các kênh dưới đây.</p>
+    <div class="contact-wrap">
+      <div class="contact-row">
+        <span class="label">PHONE</span>
+        <a href="tel:0943927376">0943 927 376</a>
+      </div>
+      <div class="contact-row">
+        <span class="label">EMAIL</span>
+        <span class="empty">— chưa cập nhật —</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Trần Phúc Thoại</span>
+    <span>// built with HTML · CSS · JS</span>
+  </footer>
+
+  <script>
+    // Hamburger toggle
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Click nav links → scroll to section with offset
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', e => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            const top = target.getBoundingClientRect().top + window.scrollY - 68;
+            window.scrollTo({ top, behavior: 'smooth' });
+            // đóng mobile menu nếu đang mở
+            document.getElementById('navLinks').classList.remove('open');
+          }
+        }
+      });
+    });
+
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id], header');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if(window.scrollY >= s.offsetTop - 80) current = s.id || 'about'; });
+      navLinks.forEach(a => {
+        a.classList.remove('active');
+        if(a.getAttribute('href') === '#' + current) a.classList.add('active');
+      });
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => io.observe(r));
+  </script>
+</body>
+</html>
